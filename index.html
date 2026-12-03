@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>ホロカ対戦シミュレーター | Kronii</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">HOLOLIVE OFFICIAL CARD GAME</div><h1>ホロカ対戦シミュレーター</h1></div>
+    <div class="top-actions"><span id="turn-label">ゲーム準備中</span><button id="new-game" class="subtle">新しい対戦</button></div>
+  </header>
+  <main>
+    <section class="status-row">
+      <div class="status-card"><span>あなた</span><strong id="human-status">ライフ 5 / デッキ 0</strong></div>
+      <div class="phase-card"><span id="phase-label">準備中</span><strong id="message">対戦を開始してください</strong></div>
+      <div class="status-card opponent"><span>CPU</span><strong id="bot-status">ライフ 5 / デッキ 0</strong></div>
+    </section>
+
+    <section class="player-area opponent-area">
+      <div class="area-heading"><h2>CPUのステージ</h2><span id="bot-power">ホロパワー 0</span></div>
+      <div class="stage-grid" id="bot-stage"></div>
+    </section>
+
+    <section class="center-controls">
+      <div class="deck-piles"><div>CPUデッキ <b id="bot-deck">0</b></div><div>エールデッキ <b id="human-cheer-deck">20</b></div></div>
+      <div class="action-bar">
+        <button id="collab-btn">コラボ</button><button id="attach-btn">エール付け替え</button><button id="attack-btn" class="primary">アーツ</button><button id="end-btn" class="danger">ターンエンド</button>
+      </div>
+      <div class="deck-piles"><div>あなたのデッキ <b id="human-deck">0</b></div><div>CPUエールデッキ <b id="bot-cheer-deck">20</b></div></div>
+    </section>
+
+    <section class="player-area human-area">
+      <div class="area-heading"><h2>あなたのステージ</h2><span id="human-power">ホロパワー 0</span></div>
+      <div class="stage-grid" id="human-stage"></div>
+    </section>
+
+    <section class="hand-section">
+      <div class="area-heading"><h2>手札 <small id="hand-count">0枚</small></h2><span>カードをタップして操作</span></div>
+      <div class="hand-grid" id="hand"></div>
+    </section>
+
+    <section class="log-section"><div class="area-heading"><h2>対戦ログ</h2><button id="clear-log" class="subtle small">ログ消去</button></div><div id="log" aria-live="polite"></div></section>
+  </main>
+
+  <dialog id="card-dialog" class="card-dialog"><div class="dialog-inner"><button class="close" id="close-dialog" aria-label="閉じる">×</button><div id="dialog-card"></div><div id="dialog-actions" class="dialog-actions"></div></div></dialog>
+  <dialog id="choice-dialog" class="choice-dialog"><div class="dialog-inner"><button class="close" id="close-choice" aria-label="閉じる">×</button><h2 id="choice-title">カードを選択</h2><p id="choice-description"></p><div id="choice-list" class="choice-list"></div></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
