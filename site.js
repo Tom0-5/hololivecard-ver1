@@ -91,7 +91,7 @@
         draft.main=main;draft.cheers=cheers;draftName=String(data.title||data.name||data.deck_name||`DECKLOG ${code}`);editingId=null;renderBuilder();
         const mainCount=Object.values(main).reduce((a,b)=>a+b,0),cheerCount=Object.values(cheers).reduce((a,b)=>a+b,0);
         let msg=`読み込み結果：一致 ${recognized}枚／メイン ${mainCount}枚・エール ${cheerCount}枚。`;
-        if(unknown.length)msg+=` 未登録カード ${unknown.length}種類：${unknown.slice(0,8).join('、')}${unknown.length>8?' ほか':''}。`;
+        if(unknown.length) msg+=` 未登録カード ${unknown.length}種類：${unknown.join('、')}。`;
         if(!oshiId)msg+=' 推しホロメンは登録カードから選択してください。';
         if(mainCount!==50||cheerCount!==20)msg+=' 未登録カードがある場合はカードデータ追加後に不足分を補ってください。';
         status.textContent=msg;status.className=unknown.length?'warning':'success';
